@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>日本旅遊收據記帳</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="旅遊記帳">
+<meta name="theme-color" content="#1F5C7A">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACq0lEQVR4nO3cwWncUBRAUTukD7uEQIpIE3Yj9jqVpAoXEUgJKSULQxax70Tjkeb/D+esPQ/5c+eBGKHbu4enG3jPp9EXwLzEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZA+j76AU37/+D76Eq7h/vF59CW8z+YgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgTf30+RbTPrr9aukH6G0OkjhI4iCJgyQO0vJ3K0vfDkzO5iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0vK/rXgS7Dg2B0kcJHGQxEESB2n5u5WlbwcmZ3OQxEESB0kcJHGQxEESB0kcJHGQxEESB2n531Y8CXYcm4MkDpI4SOIgiYO0/N3K0rcDk7M5SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYO0/G8rL1+/HDH2289fR4xdi81BEgdJHCRxkMRBWv5uxW3FcWwOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iAtH8e+7yHdcdrkL0jd4vbu4Wn0NaTTr3T65/QvfP/TjtPOHTVtRqtujrcHeskR7zht3wsba8nNcfq4z/rSX23UiWnT1rPY5rh/fP7vUW4/6y2jNk7b8mfTRlBW2hznHu6J7/3AUW+nTRvNMpvjAydYHxk76sOfur4FNsflR/n3mzrVqJv9/sGDzL45djm41yGzjdpxzkGm3hyMNfvmYCBxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkP4AssZqR72eH0EAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACq0lEQVR4nO3cwWncUBRAUTukD7uEQIpIE3Yj9jqVpAoXEUgJKSULQxax70Tjkeb/D+esPQ/5c+eBGKHbu4enG3jPp9EXwLzEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZDEQRIHSRwkcZA+j76AU37/+D76Eq7h/vF59CW8z+YgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYMkDpI4SOIgTf30+RbTPrr9aukH6G0OkjhI4iCJgyQO0vJ3K0vfDkzO5iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQO0vK/rXgS7Dg2B0kcJHGQxEESB2n5u5WlbwcmZ3OQxEESB0kcJHGQxEESB0kcJHGQxEESB2n531Y8CXYcm4MkDpI4SOIgiYO0/N3K0rcDk7M5SOIgiYMkDpI4SOIgiYMkDpI4SOIgiYO0/G8rL1+/HDH2289fR4xdi81BEgdJHCRxkMRBWv5uxW3FcWwOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iCJgyQOkjhI4iAtH8e+7yHdcdrkL0jd4vbu4Wn0NaTTr3T65/QvfP/TjtPOHTVtRqtujrcHeskR7zht3wsba8nNcfq4z/rSX23UiWnT1rPY5rh/fP7vUW4/6y2jNk7b8mfTRlBW2hznHu6J7/3AUW+nTRvNMpvjAydYHxk76sOfur4FNsflR/n3mzrVqJv9/sGDzL45djm41yGzjdpxzkGm3hyMNfvmYCBxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkMRBEgdJHCRxkP4AssZqR72eH0EAAAAASUVORK5CYII=">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#EEF2F5;--surface:#FFFFFF;--ink:#17263B;--muted:#5B6B7F;--line:#D3DCE4;--accent:#1F5C7A;--accent-ink:#FFFFFF;--stamp:#B8322F;--field:#F7F9FB;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0F1923;--surface:#17232F;--ink:#E6EDF3;--muted:#93A3B3;--line:#2B3B4A;--accent:#6BB4D4;--accent-ink:#0F1923;--stamp:#E36A66;--field:#0F1923}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1923;--surface:#17232F;--ink:#E6EDF3;--muted:#93A3B3;--line:#2B3B4A;--accent:#6BB4D4;--accent-ink:#0F1923;--stamp:#E36A66;--field:#0F1923}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Hiragino Sans","PingFang TC",system-ui,sans-serif;line-height:1.5;font-size:16px}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:22px;margin:4px 0 14px;font-weight:700}
+h2{font-size:16px;margin:0 0 10px;font-weight:700}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--field);border:1px solid var(--line);border-radius:8px}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.full{margin-bottom:10px}
+button{min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+button.ghost{border-color:transparent;color:var(--muted);min-height:36px;padding:4px 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions>*{flex:1 1 auto}
+.photo{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.photo img{width:64px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.status{font-size:13px;color:var(--muted);min-height:20px;margin:6px 0 0}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.total b{font-size:26px}
+.total small{color:var(--muted)}
+.stamp{display:inline-block;border:2px solid var(--stamp);color:var(--stamp);border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:middle}
+.item{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item img,.item .ph{width:48px;height:48px;border-radius:6px;object-fit:cover;background:var(--field);border:1px solid var(--line)}
+.item .t{font-weight:500;overflow-wrap:anywhere}
+.item .s{font-size:13px;color:var(--muted)}
+.item .a{text-align:right;font-weight:700;white-space:nowrap}
+.item .a small{display:block;font-weight:400;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:16px 0}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;min-height:0}
+.chk label{margin:0;font-size:15px;color:var(--ink)}
+#items{margin:10px 0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--field)}
+.ih{font-size:13px;color:var(--muted);margin-bottom:4px}
+.ir{display:grid;grid-template-columns:1fr auto 36px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
+.ir:first-of-type{border-top:0}
+.in{overflow-wrap:anywhere;font-size:14px}.ip{font-size:14px;white-space:nowrap;font-weight:500}
+.ir .ghost{min-height:32px;padding:0}
+.if{font-size:13px;color:var(--muted);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+details{margin-top:4px}summary{font-size:13px;color:var(--accent);cursor:pointer}
+details>summary{font-weight:700;font-size:16px;color:var(--ink)}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb.on{display:block}
+#lb .box{min-height:100%;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:100%;max-height:100vh;object-fit:contain;cursor:zoom-in}
+#lb.zoom img{max-width:none;max-height:none;width:250%;cursor:zoom-out}
+#lb.zoom .box{align-items:flex-start;justify-content:flex-start}
+#lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:60;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:20px;padding:0}
+#thumb,.item img{cursor:zoom-in}
+</style>
+</head>
+<body>
+<main>
+<h1>日本旅遊收據記帳</h1>
+
+<section>
+<h2>這趟旅程</h2>
+<div class="row">
+<div><label for="trip">旅程名稱</label><input id="trip" placeholder="2026 冬 東京"></div>
+<div><label for="rate">匯率（1 日圓 = ? 台幣）</label><input id="rate" type="number" inputmode="decimal" step="0.0001" value="0.21"></div>
+</div>
+<div class="total"><div><small>日圓合計</small><br><b id="totJ">¥0</b></div><div style="text-align:right"><small>台幣合計</small><br><b id="totT">NT$0</b></div></div>
+</section>
+
+<section>
+<details id="cfg"><summary>AI 辨識設定（Gemini 金鑰）</summary>
+<p class="status" style="margin:8px 0">到 aistudio.google.com/apikey 用 Google 帳號建立免費金鑰，貼在下面。金鑰只存在這支手機的瀏覽器；但收據照片會送到 Google 處理，免費層的資料可能被 Google 用來改進產品，請避免拍到私人資訊。</p>
+<div class="full"><label for="key">Gemini API 金鑰</label><input id="key" type="password" autocomplete="off" placeholder="AIza…"></div>
+<div class="full"><label for="model">模型名稱（若出現「找不到模型」可改這裡，例：gemini-3.5-flash-lite）</label><input id="model" value="gemini-3.6-flash"></div>
+<button type="button" id="btnCfg" class="primary" style="width:100%">儲存設定</button>
+<p class="status" id="cstatus"></p>
+</details>
+</section>
+
+<section>
+<h2>新增消費</h2>
+<div class="photo">
+<img id="thumb" alt="收據預覽" hidden>
+<div class="actions" style="flex:1">
+<button id="btnPhoto" type="button">拍照</button>
+<button id="btnAlbum" type="button">從相簿選</button>
+<button id="btnOcr" type="button" disabled>AI 辨識</button>
+</div>
+<input id="file" type="file" accept="image/*" capture="environment" hidden>
+<input id="fileAlbum" type="file" accept="image/*" hidden>
+</div>
+<p class="status" id="status">拍照後按「AI 辨識」，由 Gemini 讀取收據並自動填寫，你再確認。</p>
+<div id="items" hidden></div>
+<div class="row" style="margin-top:10px">
+<div><label for="date">日期</label><input id="date" type="date"></div>
+<div><label for="amt">日圓金額</label><input id="amt" type="number" inputmode="numeric" placeholder="1280"></div>
+</div>
+<div class="full"><label for="store">店名</label><input id="store" list="stores" placeholder="例：ファミリーマート"><datalist id="stores"></datalist></div>
+<div class="row">
+<div><label for="cat">類別</label><select id="cat"><option>餐飲</option><option>交通</option><option>住宿</option><option>購物</option><option>藥妝</option><option>日用品</option><option>門票娛樂</option><option>其他</option></select></div>
+<div><label for="pay">付款方式</label><select id="pay"><option>現金</option><option>信用卡</option><option>Suica／ICOCA</option><option>PayPay</option></select></div>
+</div>
+<div class="chk"><input id="tax" type="checkbox"><label for="tax">免稅購買</label></div>
+<div class="full"><label for="note">備註</label><input id="note" placeholder="選填"></div>
+<button class="primary" id="btnAdd" type="button" style="width:100%">加入清單</button>
+</section>
+
+<section>
+<h2>消費清單</h2>
+<div id="list"></div>
+<div class="actions" style="margin-top:12px"><button class="primary" id="btnXls" type="button">匯出 Excel</button><button class="ghost" id="btnClear" type="button">清空全部</button></div>
+<p class="status" id="xstatus"></p>
+</section>
+</main>
+<div id="lb" role="dialog" aria-label="收據大圖"><button id="lbx" type="button" aria-label="關閉">✕</button><div class="box" id="lbbox"><img id="lbimg" alt="收據大圖"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY="jpReceipts.v1";
+var S={trip:"",rate:0.21,items:[]};
+var curThumb="",curFile=null,confirmClear=false,curItems=[];
+
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&Array.isArray(o.items))S=o}}catch(e){}}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true}
+  catch(e){
+    try{var c=JSON.parse(JSON.stringify(S));c.items.forEach(function(x){x.photo=""});localStorage.setItem(KEY,JSON.stringify(c));$("xstatus").textContent="儲存空間不足，照片未保存，其他資料已保存。請先匯出 Excel。"}catch(e2){$("xstatus").textContent="無法儲存到手機，請先匯出 Excel。"}
+    return false}
+}
+function yen(n){return "¥"+Math.round(n).toLocaleString("en-US")}
+function twd(n){return "NT$"+Math.round(n).toLocaleString("en-US")}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+
+function render(){
+  $("trip").value=S.trip||"";$("rate").value=S.rate;
+  var sum=0;S.items.forEach(function(x){sum+=x.amt});
+  $("totJ").textContent=yen(sum);$("totT").textContent=twd(sum*S.rate);
+  var dl=$("stores");dl.innerHTML="";
+  var seen={};S.items.forEach(function(x){if(x.store&&!seen[x.store]){seen[x.store]=1;var o=document.createElement("option");o.value=x.store;dl.appendChild(o)}});
+  var box=$("list");box.innerHTML="";
+  if(!S.items.length){var e=document.createElement("div");e.className="empty";e.textContent="還沒有消費。新增第一筆吧。";box.appendChild(e);return}
+  S.items.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id}).forEach(function(x){
+    var d=document.createElement("div");d.className="item";
+    var im;if(x.photo){im=document.createElement("img");im.src=x.photo;im.alt="收據（點擊放大）";im.onclick=function(){openLb(x.photo)}}else{im=document.createElement("div");im.className="ph"}
+    d.appendChild(im);
+    var m=document.createElement("div");
+    var t=document.createElement("div");t.className="t";t.textContent=x.store||"（未填店名）";
+    if(x.tax){var st=document.createElement("span");st.className="stamp";st.textContent="免稅";t.appendChild(st)}
+    var s=document.createElement("div");s.className="s";s.textContent=x.date+"　"+x.cat+"　"+x.pay+(x.note?"　"+x.note:"");
+    m.appendChild(t);m.appendChild(s);
+    if(x.items&&x.items.length){var dt=document.createElement("details");var sy=document.createElement("summary");sy.textContent="品項 "+x.items.length+" 筆";dt.appendChild(sy);
+      x.items.forEach(function(it){var l=document.createElement("div");l.className="s";l.textContent=it.name+(it.zh?"（"+it.zh+"）":"")+(it.qty>1?" ×"+it.qty:"")+"　"+(it.price<0?"-":"")+yen(Math.abs(it.price));dt.appendChild(l)});m.appendChild(dt)}
+    d.appendChild(m);
+    var a=document.createElement("div");a.className="a";a.textContent=yen(x.amt);
+    var sm=document.createElement("small");sm.textContent=twd(x.amt*S.rate);a.appendChild(sm);
+    var del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="刪除";
+    del.onclick=function(){S.items=S.items.filter(function(y){return y.id!==x.id});save();render()};
+    a.appendChild(del);d.appendChild(a);box.appendChild(d);
+  });
+}
+
+function shrink(file,max,q){
+  return new Promise(function(res,rej){
+    var u=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var r=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");
+      c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      c.toBlob(function(b){res({blob:b,url:c.toDataURL("image/jpeg",q)})},"image/jpeg",q)};
+    im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u});
+}
+
+var lbUrl="";
+function openLb(src){$("lbimg").src=src;$("lb").classList.remove("zoom");$("lb").classList.add("on");$("lb").scrollTop=0;document.body.style.overflow="hidden"}
+function closeLb(){$("lb").classList.remove("on","zoom");$("lbimg").removeAttribute("src");document.body.style.overflow="";if(lbUrl){URL.revokeObjectURL(lbUrl);lbUrl=""}}
+$("lbx").onclick=closeLb;
+$("lbbox").onclick=function(e){if(e.target===this)closeLb()};
+$("lbimg").onclick=function(){var z=$("lb").classList.toggle("zoom");if(z)$("lb").scrollTo(($("lb").scrollWidth-$("lb").clientWidth)/2,0)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
+$("thumb").onclick=function(){if(curFile){lbUrl=URL.createObjectURL(curFile);openLb(lbUrl)}else if(this.src)openLb(this.src)};
+$("btnPhoto").onclick=function(){$("file").click()};
+$("btnAlbum").onclick=function(){$("fileAlbum").click()};
+$("fileAlbum").onchange=$("file").onchange=function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  $("status").textContent="處理照片中…";curItems=[];renderItems();
+  shrink(f,640,0.55).then(function(r){curThumb=r.url;$("thumb").src=r.url;$("thumb").hidden=false;return shrink(f,1600,0.85)})
+  .then(function(r){curFile=r.blob;syncOcr();$("status").textContent=cfg.key?"照片已加入。按「AI 辨識」自動填寫，或手動輸入。":"照片已加入。請先到上方設定 Gemini 金鑰才能 AI 辨識，或手動輸入。"})
+  .catch(function(){$("status").textContent="無法讀取這張照片，請換一張或手動輸入。"});
+  this.value="";
+};
+
+function setItems(a){curItems=[];if(Array.isArray(a)){a.slice(0,60).forEach(function(i){if(!i||!i.name)return;var p=Number(i.price);if(!isFinite(p))return;curItems.push({name:String(i.name).slice(0,60),zh:i.name_zh?String(i.name_zh).slice(0,40):"",qty:Number(i.qty)>0?Number(i.qty):1,price:Math.round(p)})})}renderItems()}
+function renderItems(){
+  var box=$("items");box.innerHTML="";
+  if(!curItems.length){box.hidden=true;return}
+  box.hidden=false;
+  var h=document.createElement("div");h.className="ih";h.textContent="辨識到的品項（"+curItems.length+"）：不對的可刪除";box.appendChild(h);
+  var sum=0;
+  curItems.forEach(function(it,idx){
+    sum+=it.price;
+    var r=document.createElement("div");r.className="ir";
+    var n=document.createElement("div");n.className="in";n.textContent=it.name+(it.zh?"（"+it.zh+"）":"")+(it.qty>1?" ×"+it.qty:"");
+    var p=document.createElement("div");p.className="ip";p.textContent=(it.price<0?"-":"")+yen(Math.abs(it.price));
+    var x=document.createElement("button");x.type="button";x.className="ghost";x.textContent="✕";x.setAttribute("aria-label","刪除此品項");
+    x.onclick=function(){curItems.splice(idx,1);renderItems()};
+    r.appendChild(n);r.appendChild(p);r.appendChild(x);box.appendChild(r)});
+  var f=document.createElement("div");f.className="if";
+  var amt=parseFloat($("amt").value);
+  f.textContent="品項合計 "+(sum<0?"-":"")+yen(Math.abs(sum))+((amt>0&&Math.round(amt)!==sum)?"，與金額 "+yen(amt)+" 差 "+yen(Math.abs(amt-sum))+"，請核對":"，與金額相符");
+  box.appendChild(f);
+}
+var CFG_KEY="jpReceipts.cfg",cfg={key:"",model:"gemini-3.6-flash"};
+function loadCfg(){try{var r=localStorage.getItem(CFG_KEY);if(r)cfg=Object.assign(cfg,JSON.parse(r))}catch(e){}}
+function setSel(id,v){var el=$(id);for(var i=0;i<el.options.length;i++){if(el.options[i].value===v){el.value=v;return true}}return false}
+function syncOcr(){$("btnOcr").disabled=!(curFile&&cfg.key)}
+function b64(blob){return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){res(String(f.result).split(",")[1])};f.onerror=rej;f.readAsDataURL(blob)})}
+$("btnCfg").onclick=function(){
+  var k=$("key").value.replace(/\s+/g,"");
+  if(k&&!/^[\x21-\x7E]+$/.test(k)){$("cstatus").textContent="金鑰含有中文或全形字元，請回 AI Studio 重新複製金鑰（只會有英文字母、數字、底線和連字號）。";return}
+  cfg.key=k;cfg.model=$("model").value.trim()||"gemini-3.6-flash";
+  try{localStorage.setItem(CFG_KEY,JSON.stringify(cfg));$("cstatus").textContent=cfg.key?"已儲存。現在可以拍照後按「AI 辨識」。":"已清除金鑰。"}catch(e){$("cstatus").textContent="無法儲存設定到這支手機。"}
+  syncOcr();
+};
+var PROMPT='你是日本收據辨識助手。請閱讀圖片中的收據，只回傳一個 JSON 物件，不要其他文字：'+
+'{"date":"YYYY-MM-DD（西曆；令和請換算，看不到填空字串）","store":"店名（含分店，保留日文原文）","amount":整數日圓（客人實際支付的最終合計；若有免稅扣除，取扣除後的合計／決済金額，不是小計）,'+
+'"category":"餐飲|交通|住宿|購物|藥妝|日用品|門票娛樂|其他 擇一","payment":"現金|信用卡|Suica／ICOCA|PayPay 擇一，看不出來填現金","tax_free":是否為免稅購買（true/false）,"note":"一句簡短中文備註，可為空字串",'+
+'"items":[{"name":"品名（日文原文，照收據印的）","name_zh":"簡短繁體中文翻譯","qty":數量整數,"price":該行日圓金額整數}]}'+
+'。items 要列出收據上每一個購買品項，依收據順序；同一品項若印「2コ×單731」這類寫法，qty 取 2、price 取該行總額；'+
+'各種折扣與免稅扣除行（例如まとめ値引き、全品割引、内税免税額）也列入 items，price 用負數；不要列小計、合計、付款資訊、登錄號碼。';
+
+$("btnOcr").onclick=async function(){
+  if(!curFile)return;
+  var st=$("status");
+  if(!cfg.key){st.textContent="請先設定 Gemini 金鑰。";$("cfg").open=true;return}
+  if(!/^[\x21-\x7E]+$/.test(cfg.key)){st.textContent="已儲存的金鑰含有非英數字元，請到設定重新貼上正確的金鑰。";$("cfg").open=true;return}
+  this.disabled=true;st.textContent="Gemini 正在看收據…（約 5–30 秒）";
+  var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},60000);
+  try{
+    var data=await b64(curFile);
+    var res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(cfg.model)+":generateContent",{
+      method:"POST",signal:ctl.signal,
+      headers:{"Content-Type":"application/json","x-goog-api-key":cfg.key},
+      body:JSON.stringify({contents:[{parts:[{text:PROMPT},{inline_data:{mime_type:"image/jpeg",data:data}}]}],generationConfig:{responseMimeType:"application/json",temperature:0}})});
+    if(!res.ok){var err=new Error("http");err.status=res.status;throw err}
+    var j=await res.json(),txt="";
+    var parts=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[];
+    parts.forEach(function(p){if(p.text)txt+=p.text});
+    txt=txt.replace(/^\s*```(?:json)?/i,"").replace(/```\s*$/,"").trim();
+    var r=JSON.parse(txt);if(Array.isArray(r))r=r[0];
+    var got=[];
+    if(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||"")){$("date").value=r.date;got.push("日期")}
+    var n=Number(r&&r.amount);if(n>0){$("amt").value=Math.round(n);got.push("金額")}
+    if(r&&r.store){$("store").value=String(r.store).slice(0,40);got.push("店名")}
+    if(r&&r.category&&setSel("cat",r.category))got.push("類別");
+    if(r&&r.payment&&setSel("pay",r.payment))got.push("付款方式");
+    if(r&&typeof r.tax_free==="boolean"){$("tax").checked=r.tax_free;if(r.tax_free)got.push("免稅")}
+    if(r&&r.note&&!$("note").value)$("note").value=String(r.note).slice(0,60);
+    setItems(r&&r.items);if(curItems.length)got.push("品項 "+curItems.length+" 筆");
+    st.textContent=got.length?"已填入："+got.join("、")+"。請對照收據確認，尤其是金額。":"沒有讀到可用資料，請手動輸入。";
+  }catch(e){
+    var c=e&&e.status;
+    st.textContent=e&&e.name==="AbortError"?"辨識逾時，請確認網路後再試。":
+      (c===400||c===403)?"金鑰無效，或此地區／專案無法使用免費層。請檢查金鑰設定。":
+      c===404?"找不到這個模型，請到設定把模型名稱改成可用的（例：gemini-3.5-flash-lite）。":
+      c===429?"超過免費額度或太頻繁，稍後再試，或手動輸入。":
+      (e&&e.name==="SyntaxError")?"Gemini 回傳的格式無法解析，請再按一次，或手動輸入。":
+      (c>=500&&c<600)?"Gemini 伺服器忙碌（"+c+"），請等一下再試，或到設定改用 gemini-3.5-flash-lite。":
+      "辨識失敗（"+(c?"HTTP "+c:((e&&e.name)||"錯誤")+": "+String((e&&e.message)||"").slice(0,80))+"）。請確認網路後再試，或手動輸入。";
+  }
+  clearTimeout(tm);syncOcr();
+};
+
+$("btnAdd").onclick=function(){
+  var amt=parseFloat($("amt").value);
+  if(!(amt>0)){$("status").textContent="請輸入日圓金額。";$("amt").focus();return}
+  S.items.push({id:Date.now(),date:$("date").value||today(),store:$("store").value.trim(),cat:$("cat").value,pay:$("pay").value,amt:amt,tax:$("tax").checked,note:$("note").value.trim(),photo:curThumb,items:curItems.slice()});
+  save();
+  $("amt").value="";$("store").value="";$("note").value="";$("tax").checked=false;$("thumb").hidden=true;$("thumb").removeAttribute("src");
+  curThumb="";curFile=null;curItems=[];renderItems();syncOcr();$("status").textContent="已加入。可繼續拍下一張。";
+  render();
+};
+$("trip").oninput=function(){S.trip=this.value;save()};
+$("rate").oninput=function(){var r=parseFloat(this.value);if(r>0){S.rate=r;save();render2()}};
+function render2(){var sum=0;S.items.forEach(function(x){sum+=x.amt});$("totT").textContent=twd(sum*S.rate);
+  var as=document.querySelectorAll(".item .a small");var sorted=S.items.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id});
+  as.forEach(function(el,i){if(sorted[i])el.textContent=twd(sorted[i].amt*S.rate)})}
+
+$("btnClear").onclick=function(){
+  var b=this;
+  if(!confirmClear){confirmClear=true;b.textContent="再按一次確認清空";setTimeout(function(){confirmClear=false;b.textContent="清空全部"},4000);return}
+  S.items=[];save();render();confirmClear=false;b.textContent="清空全部";
+};
+
+function group(key){var m={};S.items.forEach(function(x){var k=x[key];if(!m[k])m[k]={j:0,n:0};m[k].j+=x.amt;m[k].n++});return Object.keys(m).sort().map(function(k){return [k,m[k].n,m[k].j,Math.round(m[k].j*S.rate)]})}
+
+$("btnXls").onclick=async function(){
+  var xs=$("xstatus");
+  if(!S.items.length){xs.textContent="清單是空的。";return}
+  if(typeof XLSX==="undefined"){xs.textContent="Excel 元件未載入，請確認網路後重新整理。";return}
+  try{
+    var rows=[["日期","旅程","店名","類別","日圓金額","匯率","台幣金額","付款方式","免稅","備註"]];
+    S.items.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(x){rows.push([x.date,S.trip,x.store,x.cat,x.amt,S.rate,Math.round(x.amt*S.rate),x.pay,x.tax?"是":"否",x.note])});
+    var wb=XLSX.utils.book_new();
+    var w1=XLSX.utils.aoa_to_sheet(rows);w1["!cols"]=[{wch:12},{wch:14},{wch:22},{wch:10},{wch:10},{wch:8},{wch:10},{wch:12},{wch:6},{wch:20}];
+    XLSX.utils.book_append_sheet(wb,w1,"明細");
+    var c=[["類別","筆數","日圓","台幣"]].concat(group("cat"));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(c),"依類別");
+    var d=[["日期","筆數","日圓","台幣"]].concat(group("date"));
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(d),"依日期");
+    var ir=[["日期","店名","類別","品名","中文","數量","日圓金額","台幣金額"]];
+    S.items.slice().sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(x){(x.items||[]).forEach(function(it){ir.push([x.date,x.store,x.cat,it.name,it.zh,it.qty,it.price,Math.round(it.price*S.rate)])})});
+    if(ir.length>1){var w3=XLSX.utils.aoa_to_sheet(ir);w3["!cols"]=[{wch:12},{wch:20},{wch:10},{wch:28},{wch:20},{wch:6},{wch:10},{wch:10}];XLSX.utils.book_append_sheet(wb,w3,"品項")}
+    var buf=XLSX.write(wb,{type:"array",bookType:"xlsx"});
+    var name=(S.trip||"日本旅遊")+"-記帳.xlsx",type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    var blob=new Blob([buf],{type:type}),file=null;
+    try{file=new File([blob],name,{type:type})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:name});xs.textContent="已開啟分享選單：選「儲存到檔案」即可。";return}
+      catch(e){if(e&&e.name==="AbortError"){xs.textContent="已取消。";return}}
+    }
+    var url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},4000);
+    xs.textContent="已產生 Excel（照片不含在檔案內）。";
+  }catch(e){xs.textContent="匯出失敗，請再試一次。"}
+};
+
+load();loadCfg();$("key").value=cfg.key||"";$("model").value=cfg.model;if(!cfg.key){$("cfg").open=true;$("status").textContent="先在上方設定 Gemini 金鑰，才能使用 AI 辨識；不設定也可手動輸入。"}
+$("date").value=today();render();syncOcr();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+})();
+</script>
+</body>
+</html>
