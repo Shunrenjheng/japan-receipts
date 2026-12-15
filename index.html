@@ -61,12 +61,11 @@ button.ghost{border-color:transparent;color:var(--muted);min-height:36px;padding
 .if{font-size:13px;color:var(--muted);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
 details{margin-top:4px}summary{font-size:13px;color:var(--accent);cursor:pointer}
 details>summary{font-weight:700;font-size:16px;color:var(--ink)}
-#lb{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:50;background:rgba(0,0,0,.94);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#lb{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:50;background:rgba(0,0,0,.95);display:none;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #lb.on{display:block}
-#lb .box{min-height:100%;display:flex;align-items:center;justify-content:center}
-#lb img{max-width:100%;max-height:100vh;object-fit:contain;cursor:zoom-in}
-#lb.zoom img{max-width:none;max-height:none;width:250%;cursor:zoom-out}
-#lb.zoom .box{align-items:flex-start;justify-content:flex-start}
+#lb .box{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;will-change:transform;-webkit-user-drag:none;-webkit-touch-callout:none}
+#lbhint{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);text-align:center;color:rgba(255,255,255,.65);font-size:12px;pointer-events:none}
 #lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:60;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:20px;padding:0}
 #thumb,.item img{cursor:zoom-in}
 </style>
@@ -129,9 +128,9 @@ details>summary{font-weight:700;font-size:16px;color:var(--ink)}
 <div class="actions" style="margin-top:12px"><button class="primary" id="btnXls" type="button">匯出 Excel</button><button class="ghost" id="btnClear" type="button">清空全部</button></div>
 <p class="status" id="xstatus"></p>
 </section>
-<p class="status" style="text-align:center">頁面版本 2026-12-15-d</p>
+<p class="status" style="text-align:center">頁面版本 2026-12-15-e</p>
 </main>
-<div id="lb" role="dialog" aria-label="收據大圖"><button id="lbx" type="button" aria-label="關閉">✕</button><div class="box" id="lbbox"><img id="lbimg" alt="收據大圖"></div></div>
+<div id="lb" role="dialog" aria-label="收據大圖"><button id="lbx" type="button" aria-label="關閉">✕</button><div class="box" id="lbbox"><img id="lbimg" alt="收據大圖" draggable="false"></div><div id="lbhint">雙指縮放・拖曳移動・連點兩下放大</div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -162,7 +161,7 @@ function render(){
   if(!S.items.length){var e=document.createElement("div");e.className="empty";e.textContent="還沒有消費。新增第一筆吧。";box.appendChild(e);return}
   S.items.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id}).forEach(function(x){
     var d=document.createElement("div");d.className="item";
-    var im;if(x.photo){im=document.createElement("img");im.src=x.photo;im.alt="收據（點擊放大）";im.onclick=function(){openLb(x.photo)}}else{im=document.createElement("div");im.className="ph"}
+    var im;if(x.photo){im=document.createElement("img");im.src=x.photo;im.alt="收據（點擊放大）";im.onclick=function(){openItemPhoto(x)}}else{im=document.createElement("div");im.className="ph"}
     d.appendChild(im);
     var m=document.createElement("div");
     var t=document.createElement("div");t.className="t";t.textContent=x.store||"（未填店名）";
@@ -175,7 +174,7 @@ function render(){
     var a=document.createElement("div");a.className="a";a.textContent=yen(x.amt);
     var sm=document.createElement("small");sm.textContent=twd(x.amt*S.rate);a.appendChild(sm);
     var del=document.createElement("button");del.type="button";del.className="ghost";del.textContent="刪除";
-    del.onclick=function(){S.items=S.items.filter(function(y){return y.id!==x.id});save();render()};
+    del.onclick=function(){S.items=S.items.filter(function(y){return y.id!==x.id});delPhoto(x.id);save();render()};
     a.appendChild(del);d.appendChild(a);box.appendChild(d);
   });
 }
@@ -191,20 +190,79 @@ function shrink(file,max,q){
     im.onerror=function(){URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u});
 }
 
-var lbUrl="";
-function openLb(src){$("lbimg").src=src;$("lb").classList.remove("zoom");$("lb").classList.add("on");$("lb").scrollTop=0;document.body.style.overflow="hidden"}
-function closeLb(){$("lb").classList.remove("on","zoom");$("lbimg").removeAttribute("src");document.body.style.overflow="";if(lbUrl){URL.revokeObjectURL(lbUrl);lbUrl=""}}
+var DB=null;
+function idb(){return new Promise(function(res){
+  if(DB)return res(DB);
+  try{var q=indexedDB.open("jpReceipts",1);
+    q.onupgradeneeded=function(){q.result.createObjectStore("photos")};
+    q.onsuccess=function(){DB=q.result;res(DB)};q.onerror=function(){res(null)};q.onblocked=function(){res(null)}}
+  catch(e){res(null)}})}
+function idbRun(mode,fn){return idb().then(function(db){return new Promise(function(res){
+  if(!db)return res(null);
+  try{var t=db.transaction("photos",mode),st=t.objectStore("photos"),rq=fn(st);
+    t.oncomplete=function(){res(rq&&rq.result!==undefined?rq.result:true)};t.onerror=t.onabort=function(){res(null)}}
+  catch(e){res(null)}})})}
+function putPhoto(id,blob){return idbRun("readwrite",function(s){return s.put(blob,id)}).then(function(r){return r!==null})}
+function getPhoto(id){return idbRun("readonly",function(s){return s.get(id)}).then(function(r){return r&&r!==true?r:null})}
+function delPhoto(id){return idbRun("readwrite",function(s){return s.delete(id)})}
+function clearPhotos(){return idbRun("readwrite",function(s){return s.clear()})}
+
+var lbUrl="",lbS=1,lbX=0,lbY=0,ptrs=new Map(),lastTap=0,pDist=0,pS=1,moved=0;
+function applyLb(){
+  var im=$("lbimg");lbS=Math.max(1,Math.min(8,lbS));
+  if(lbS===1){lbX=0;lbY=0}else{
+    var mx=Math.max(0,(im.offsetWidth*lbS-innerWidth)/2)+60,my=Math.max(0,(im.offsetHeight*lbS-innerHeight)/2)+60;
+    lbX=Math.max(-mx,Math.min(mx,lbX));lbY=Math.max(-my,Math.min(my,lbY))}
+  im.style.transform="translate("+lbX+"px,"+lbY+"px) scale("+lbS+")";
+}
+function zoomAt(cx,cy,ns){
+  ns=Math.max(1,Math.min(8,ns));var r=ns/lbS,px=cx-innerWidth/2,py=cy-innerHeight/2;
+  lbX=px-(px-lbX)*r;lbY=py-(py-lbY)*r;lbS=ns;applyLb();
+}
+function openLb(src){lbS=1;lbX=0;lbY=0;ptrs.clear();$("lbimg").src=src;applyLb();$("lb").classList.add("on");document.body.style.overflow="hidden"}
+function closeLb(){$("lb").classList.remove("on");$("lbimg").removeAttribute("src");document.body.style.overflow="";ptrs.clear();if(lbUrl){URL.revokeObjectURL(lbUrl);lbUrl=""}}
+function openBlob(b){if(lbUrl)URL.revokeObjectURL(lbUrl);lbUrl=URL.createObjectURL(b);openLb(lbUrl)}
+function openItemPhoto(x){
+  if(x.big){getPhoto(x.id).then(function(b){if(b)openBlob(b);else if(x.photo)openLb(x.photo)})}
+  else if(x.photo)openLb(x.photo);
+}
+var lb=$("lb");
 $("lbx").onclick=closeLb;
-$("lbbox").onclick=function(e){if(e.target===this)closeLb()};
-$("lbimg").onclick=function(){var z=$("lb").classList.toggle("zoom");if(z)$("lb").scrollTo(($("lb").scrollWidth-$("lb").clientWidth)/2,0)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
-$("btnView").onclick=$("thumb").onclick=function(){if(curFile){if(lbUrl)URL.revokeObjectURL(lbUrl);lbUrl=URL.createObjectURL(curFile);openLb(lbUrl)}else if($("thumb").src)openLb($("thumb").src)};
+lb.addEventListener("wheel",function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,lbS*(e.deltaY<0?1.2:1/1.2))},{passive:false});
+lb.addEventListener("pointerdown",function(e){
+  if(e.target===$("lbx"))return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=ptrs.size>1?99:0;
+  try{lb.setPointerCapture(e.pointerId)}catch(x){}
+  if(ptrs.size===2){var a=Array.from(ptrs.values());pDist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;pS=lbS}
+});
+lb.addEventListener("pointermove",function(e){
+  var p=ptrs.get(e.pointerId);if(!p)return;
+  var ox=p.x,oy=p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){var a=Array.from(ptrs.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;
+    zoomAt((a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,pS*d/pDist);moved=99}
+  else if(ptrs.size===1){var dx=e.clientX-ox,dy=e.clientY-oy;moved+=Math.abs(dx)+Math.abs(dy);if(lbS>1){lbX+=dx;lbY+=dy;applyLb()}}
+});
+function endP(e){
+  if(!ptrs.has(e.pointerId))return;
+  var tap=ptrs.size===1&&moved<10&&e.type==="pointerup";
+  ptrs.delete(e.pointerId);
+  if(ptrs.size===1){var a=Array.from(ptrs.values())[0];pDist=0}
+  if(!tap)return;
+  var now=Date.now();
+  var rc=$("lbimg").getBoundingClientRect(),onImg=e.clientX>=rc.left&&e.clientX<=rc.right&&e.clientY>=rc.top&&e.clientY<=rc.bottom;
+  if(onImg){
+    if(now-lastTap<320){lastTap=0;if(lbS>1){lbS=1;applyLb()}else zoomAt(e.clientX,e.clientY,3)}else lastTap=now;
+  }else if(lbS===1){closeLb()}
+}
+lb.addEventListener("pointerup",endP);lb.addEventListener("pointercancel",endP);
+$("btnView").onclick=$("thumb").onclick=function(){if(curFile)openBlob(curFile);else if($("thumb").src)openLb($("thumb").src)};
 $("btnPhoto").onclick=function(){$("file").click()};
 $("btnAlbum").onclick=function(){$("fileAlbum").click()};
 $("fileAlbum").onchange=$("file").onchange=function(){
   var f=this.files&&this.files[0];if(!f)return;
   $("status").textContent="處理照片中…";curItems=[];renderItems();
-  shrink(f,640,0.55).then(function(r){curThumb=r.url;$("thumb").src=r.url;$("thumb").hidden=false;return shrink(f,1600,0.85)})
+  shrink(f,360,0.55).then(function(r){curThumb=r.url;$("thumb").src=r.url;$("thumb").hidden=false;return shrink(f,3000,0.8)})
   .then(function(r){curFile=r.blob;$("btnView").hidden=false;syncOcr();$("status").textContent=cfg.key?"照片已加入。按「AI 辨識」自動填寫，或手動輸入。":"照片已加入。請先到上方設定 Gemini 金鑰才能 AI 辨識，或手動輸入。"})
   .catch(function(){$("status").textContent="無法讀取這張照片，請換一張或手動輸入。"});
   this.value="";
@@ -294,8 +352,10 @@ $("btnOcr").onclick=async function(){
 $("btnAdd").onclick=function(){
   var amt=parseFloat($("amt").value);
   if(!(amt>0)){$("status").textContent="請輸入日圓金額。";$("amt").focus();return}
-  S.items.push({id:Date.now(),date:$("date").value||today(),store:$("store").value.trim(),cat:$("cat").value,pay:$("pay").value,amt:amt,tax:$("tax").checked,note:$("note").value.trim(),photo:curThumb,items:curItems.slice()});
+  var nid=Date.now(),blob=curFile;
+  S.items.push({id:nid,date:$("date").value||today(),store:$("store").value.trim(),cat:$("cat").value,pay:$("pay").value,amt:amt,tax:$("tax").checked,note:$("note").value.trim(),photo:curThumb,items:curItems.slice()});
   save();
+  if(blob)putPhoto(nid,blob).then(function(ok){if(ok){var it=S.items.filter(function(y){return y.id===nid})[0];if(it){it.big=1;save()}}});
   $("amt").value="";$("store").value="";$("note").value="";$("tax").checked=false;$("thumb").hidden=true;$("thumb").removeAttribute("src");
   curThumb="";curFile=null;curItems=[];renderItems();$("btnView").hidden=true;syncOcr();$("status").textContent="已加入。可繼續拍下一張。";
   render();
@@ -309,7 +369,7 @@ function render2(){var sum=0;S.items.forEach(function(x){sum+=x.amt});$("totT").
 $("btnClear").onclick=function(){
   var b=this;
   if(!confirmClear){confirmClear=true;b.textContent="再按一次確認清空";setTimeout(function(){confirmClear=false;b.textContent="清空全部"},4000);return}
-  S.items=[];save();render();confirmClear=false;b.textContent="清空全部";
+  S.items=[];clearPhotos();save();render();confirmClear=false;b.textContent="清空全部";
 };
 
 function group(key){var m={};S.items.forEach(function(x){var k=x[key];if(!m[k])m[k]={j:0,n:0};m[k].j+=x.amt;m[k].n++});return Object.keys(m).sort().map(function(k){return [k,m[k].n,m[k].j,Math.round(m[k].j*S.rate)]})}
